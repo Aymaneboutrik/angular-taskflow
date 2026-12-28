@@ -6,7 +6,7 @@
   Ajouter une tâche
 </button>
 
-<button (click)="clearTasks()">
+<button (click)="openModal()" [disabled]="count() === 0">
   Vider la liste
 </button>
 
@@ -26,5 +26,29 @@
 } @else {
 
   <p>Aucune tâche disponible.</p>
+
+}
+
+@if (showModal()) {
+
+  <app-modal>
+
+    <h2 modal-title>
+      Confirmation de suppression
+    </h2>
+
+    <p>
+      Voulez-vous vraiment vider la liste des tâches ?
+    </p>
+
+    <button (click)="closeModal()">
+      Annuler
+    </button>
+
+    <button (click)="clearTasks()">
+      Confirmer
+    </button>
+
+  </app-modal>
 
 }
